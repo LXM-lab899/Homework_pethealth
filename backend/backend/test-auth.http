@@ -1,0 +1,155 @@
+@token=eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ0ZXN0MDAxIiwidXNlcklkIjoxLCJ1c2VybmFtZSI6InRlc3QwMDEiLCJpYXQiOjE3NzczMDkzNTIsImV4cCI6MTc3NzkxNDE1Mn0.3eoBBo8OH8RVnTm3SPweRZNz5Zs9rib9Ghhn8KuuMT9SmtacNGUqCZKgN5t4H39e
+
+### 注册
+POST http://localhost:8081/auth/register
+Content-Type: application/json
+
+{
+  "username": "test001",
+  "password": "123456",
+  "nickname": "测试用户",
+  "phone": "18800000000",
+  "email": "test001@example.com"
+}
+
+### 登录
+POST http://localhost:8081/auth/login
+Content-Type: application/json
+
+{
+  "username": "test001",
+  "password": "123456"
+}
+### 新增宠物
+POST http://localhost:8082/pets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "小白",
+  "species": "猫",
+  "breed": "英短",
+  "gender": "母",
+  "birthDate": "2023-05-01",
+  "weight": 4.20,
+  "medicalHistory": "无重大病史"
+}
+
+
+### 查询我的宠物
+GET http://localhost:8082/pets/my
+Authorization: Bearer {{token}}
+
+### 查询宠物详情
+GET http://localhost:8082/pets/1
+Authorization: Bearer {{token}}
+
+
+### 修改宠物
+PUT http://localhost:8082/pets/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "小白白",
+  "species": "猫",
+  "breed": "英短",
+  "gender": "母",
+  "birthDate": "2023-05-01",
+  "weight": 4.50,
+  "medicalHistory": "已做基础体检"
+}
+
+
+### 删除宠物
+DELETE http://localhost:8082/pets/1
+Authorization: Bearer {{token}}
+
+
+### 新增体重记录
+POST http://localhost:8082/health/weight
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "petId": 1,
+  "recordDate": "2026-04-28",
+  "weight": 4.30,
+  "remark": "状态良好"
+}
+
+### 新增疫苗记录
+POST http://localhost:8082/health/vaccine
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "petId": 1,
+  "vaccineName": "三联疫苗",
+  "recordDate": "2026-04-28",
+  "nextDate": "2027-04-28",
+  "remark": "年度接种"
+}
+
+### 新增驱虫记录
+POST http://localhost:8082/health/deworm
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "petId": 1,
+  "dewormType": "体内驱虫",
+  "recordDate": "2026-04-28",
+  "nextDate": "2026-05-02",
+  "remark": "按时驱虫"
+}
+
+### 健康总览
+GET http://localhost:8082/health/overview/1
+Authorization: Bearer {{token}}
+
+### 扫描提醒
+POST http://localhost:8083/alerts/scan
+
+
+### 查看我的提醒
+GET http://localhost:8083/alerts/my
+Authorization: Bearer {{token}}
+
+### 标记已读
+PUT http://localhost:8083/alerts/1/read
+Authorization: Bearer {{token}}
+
+
+
+### 测试AI功能
+POST http://localhost:8084/ai/consult
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "petId": 1,
+  "symptomText": "最近两天食欲下降，精神一般"
+}
+
+### 测试一下网关
+POST http://localhost:8088/ai/consult
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "petId": 1,
+  "symptomText": "最近两天食欲下降，精神一般"
+}
+
+### 1. 测试 LBS 服务是否启动
+GET http://localhost:8085/lbs/search?keywords=宠物医院
+
+### 2. 测试通过 gateway 转发
+GET http://localhost:8088/lbs/search?keywords=宠物医院
+
+### 3. 测试 IP 定位
+GET http://localhost:8085/lbs/ip-location
+
+### 4. 测试 through gateway 的 IP 定位
+GET http://localhost:8088/lbs/ip-location

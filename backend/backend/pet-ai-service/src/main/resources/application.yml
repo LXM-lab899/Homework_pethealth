@@ -1,0 +1,29 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: pet-ai-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/pet_platform?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: wxl@080512A
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        ip: 127.0.0.1
+      config:
+        server-addr: localhost:8848
+        file-extension: yaml
+
+  config:
+    import:
+      - optional:nacos:pet-ai-service.yaml?group=DEFAULT_GROUP&refreshEnabled=true
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

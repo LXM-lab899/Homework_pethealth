@@ -1,0 +1,19 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: pet-lbs-service
+
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        ip: 127.0.0.1
+      config:
+        server-addr: localhost:8848
+        file-extension: yaml
+
+  config:
+    import:
+      - optional:nacos:pet-lbs-service.yaml?group=DEFAULT_GROUP&refreshEnabled=true
